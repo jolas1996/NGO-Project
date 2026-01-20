@@ -1,0 +1,398 @@
+{% extends "admin_headerfooter.html" %}
+{% load static %}
+
+{% block title %}Donation Reports | Admin{% endblock %}
+
+{% block content %}
+<style>
+    :root {
+        --primary: #2b7a78;
+        --secondary: #3aafa9;
+        --accent: #ff6b6b;
+        --dark: #17252a;
+        --light: #def2f1;
+        --white: #ffffff;
+        --radius: 12px;
+        --shadow: 0 10px 30px rgba(0,0,0,0.08);
+    }
+
+    .admin-wrapper {
+        display: flex;
+        min-height: 100vh;
+    }
+
+    /* Sidebar Styles */
+    .admin-sidebar {
+        width: 250px;
+        background: var(--dark);
+        color: var(--white);
+        padding: 20px;
+        position: fixed;
+        height: 100vh;
+        overflow-y: auto;
+        left: 0;
+        top: 0;
+        z-index: 1000;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .sidebar-title {
+        font-size: 1.5rem;
+        font-weight: 700;
+        margin-bottom: 30px;
+        color: var(--secondary);
+    }
+
+    .nav-menu {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        flex: 1;
+    }
+
+    .nav-item {
+        margin-bottom: 15px;
+    }
+
+    .nav-link {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 12px 15px;
+        color: var(--light);
+        text-decoration: none;
+        border-radius: 8px;
+        transition: all 0.3s;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+        background-color: var(--primary);
+        color: var(--white);
+    }
+
+    .nav-link i {
+        font-size: 1.2rem;
+    }
+
+    /* Logout Button */
+    .logout-btn {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 12px 15px;
+        background-color: var(--accent);
+        color: var(--white);
+        text-decoration: none;
+        border-radius: 8px;
+        border: none;
+        cursor: pointer;
+        transition: all 0.3s;
+        width: 100%;
+        font-size: 1rem;
+    }
+
+    .logout-btn:hover {
+        background-color: #ff5252;
+        color: var(--white);
+    }
+
+    .logout-btn i {
+        font-size: 1.2rem;
+    }
+
+    /* Main Content */
+    .admin-content {
+        margin-left: 250px;
+        flex: 1;
+        width: calc(100% - 250px);
+        background-color: #f8f9fa;
+    }
+
+    .container-custom {
+        padding: 40px;
+        min-height: 100vh;
+    }
+
+    .card {
+        border: none;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        margin-bottom: 20px;
+        background-color: #fff;
+    }
+
+    .card-header {
+        background: transparent;
+        border-bottom: 1px solid #eee;
+        padding-bottom: 15px;
+        margin-bottom: 20px;
+    }
+
+    .card-header h3 {
+        margin: 0;
+        font-size: 1.25rem;
+        color: var(--dark);
+    }
+
+    .table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 0;
+    }
+
+    .table th {
+        text-align: left;
+        padding: 12px;
+        color: var(--white);
+        font-weight: 600;
+        background-color: var(--dark);
+        border: none;
+    }
+
+    .table td {
+        padding: 12px;
+        border-bottom: 1px solid #eee;
+        color: var(--dark);
+    }
+
+    .badge {
+        padding: 5px 10px;
+        border-radius: 20px;
+        font-size: 0.8rem;
+        font-weight: 600;
+    }
+
+    .badge-info {
+        background: #d1ecf1;
+        color: #0c5460;
+    }
+
+    /* Action Button Styles */
+    .action-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 6px 12px;
+        border-radius: 6px;
+        border: none;
+        cursor: pointer;
+        font-size: 0.85rem;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        text-decoration: none;
+    }
+
+    .action-btn-edit {
+        background-color: #e7f3ff;
+        color: var(--primary);
+        border: 1px solid var(--primary);
+    }
+
+    .action-btn-edit:hover {
+        background-color: var(--primary);
+        color: white;
+    }
+
+    .action-btn-delete {
+        background-color: #ffe7e7;
+        color: var(--accent);
+        border: 1px solid var(--accent);
+    }
+
+    .action-btn-delete:hover {
+        background-color: var(--accent);
+        color: white;
+    }
+
+    /* Flash Messages */
+    .alert {
+        padding: 14px 16px;
+        border-radius: var(--radius);
+        margin-bottom: 20px;
+        border-left: 4px solid;
+    }
+
+    .alert-success {
+        background-color: #d4edda;
+        color: #155724;
+        border-color: #155724;
+    }
+
+    .alert-error {
+        background-color: #f8d7da;
+        color: #721c24;
+        border-color: #721c24;
+    }
+
+    .alert-close {
+        float: right;
+        cursor: pointer;
+        font-size: 1.2rem;
+        font-weight: bold;
+        opacity: 0.7;
+    }
+
+    .alert-close:hover {
+        opacity: 1;
+    }
+
+    @media (max-width: 992px) {
+        .admin-sidebar {
+            width: 200px;
+        }
+
+        .admin-content {
+            margin-left: 200px;
+            width: calc(100% - 200px);
+        }
+    }
+
+    @media (max-width: 768px) {
+        .admin-wrapper {
+            flex-direction: column;
+        }
+
+        .admin-sidebar {
+            width: 100%;
+            height: auto;
+            position: relative;
+        }
+
+        .admin-content {
+            margin-left: 0;
+            width: 100%;
+        }
+
+        .container-custom {
+            padding: 20px;
+        }
+    }
+</style>
+
+<div class="admin-wrapper">
+    <!-- Sidebar Navigation -->
+    <aside class="admin-sidebar">
+        <h2 class="sidebar-title">Admin Panel</h2>
+        <ul class="nav-menu">
+            <li class="nav-item">
+                <a href="{% url 'admin_dashboard' %}" class="nav-link">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Dashboard</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="{% url 'admin_users' %}" class="nav-link">
+                    <i class="fas fa-users"></i>
+                    <span>Users</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="{% url 'admin_donations' %}" class="nav-link active">
+                    <i class="fas fa-dollar-sign"></i>
+                    <span>Donation Report</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="{% url 'admin_subscribers' %}" class="nav-link">
+                    <i class="fas fa-envelope"></i>
+                    <span>Subscribers</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="{% url 'admin_volunteers' %}" class="nav-link">
+                    <i class="fas fa-handshake"></i>
+                    <span>Volunteers</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="{% url 'admin_analytics' %}" class="nav-link">
+                    <i class="fas fa-chart-bar"></i>
+                    <span>Analytics</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="{% url 'admin_settings' %}" class="nav-link">
+                    <i class="fas fa-cog"></i>
+                    <span>Settings</span>
+                </a>
+            </li>
+        </ul>
+        <a href="{% url 'logout192610' %}" class="logout-btn">
+            <i class="fas fa-sign-out-alt"></i>
+            <span>Logout</span>
+        </a>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="admin-content">
+        <div class="container-custom">
+            <!-- Flash Messages -->
+            {% if messages %}
+            <div style="margin-bottom: 20px;">
+                {% for message in messages %}
+                <div class="alert {% if message.tags %}alert-{{ message.tags }}{% endif %}" role="alert">
+                    <span class="alert-close" onclick="this.parentElement.style.display='none';">&times;</span>
+                    {{ message }}
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+
+            <h1 style="margin-bottom: 30px; color: #17252a;">Donation Reports</h1>
+
+            <!-- Donations Table -->
+            <div class="card">
+                <div class="card-header">
+                    <h3>All Donations</h3>
+                </div>
+                <div class="table-responsive">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Donor Name</th>
+                                <th>Email</th>
+                                <th>Amount</th>
+                                <th>Type</th>
+                                <th>Method</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for donation in donations %}
+                            <tr>
+                                <td>{{ donation.date|date:"M d, Y H:i" }}</td>
+                                <td>{{ donation.first_name }} {{ donation.last_name }}</td>
+                                <td>{{ donation.email }}</td>
+                                <td>${{ donation.amount }}</td>
+                                <td><span class="badge badge-info">{{ donation.donation_type|title }}</span></td>
+                                <td>{{ donation.payment_method|title }}</td>
+                                <td>
+                                    <a href="{% url 'admin_edit_donation' donation.id %}" class="action-btn action-btn-edit">
+                                        <i class="fas fa-edit" style="margin-right:4px;"></i> Edit
+                                    </a>
+                                    <form method="post" action="{% url 'admin_delete_donation' donation.id %}" style="display:inline; margin-left:8px;" onsubmit="return confirm('Are you sure you want to delete this donation?');">
+                                        {% csrf_token %}
+                                        <button type="submit" class="action-btn action-btn-delete">
+                                            <i class="fas fa-trash" style="margin-right:4px;"></i> Delete
+                                        </button>
+                                    </form>
+                                </td>
+                            </tr>
+                            {% empty %}
+                            <tr>
+                                <td colspan="7" class="text-center">No donations found.</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+{% endblock %}

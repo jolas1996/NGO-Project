@@ -1,0 +1,82 @@
+{% extends "header_footer.html" %}
+{% load static %}
+
+{% block title %}Empowerment Programs — HopeForAll{% endblock %}
+
+{% block extra_head %}
+<style>
+    :root{
+        --primary:#2b7a78;
+        --secondary:#3aafa9;
+        --accent:#ff6b6b;
+        --dark:#17252a;
+        --white:#ffffff;
+        --radius:12px;
+        --shadow: 0 10px 30px rgba(0,0,0,0.08);
+    }
+
+    .support-hero {
+        background: linear-gradient(135deg, rgba(43,122,120,0.95), rgba(58,175,169,0.85));
+        color: var(--white);
+        padding: 100px 0 80px;
+        text-align: center;
+        border-radius: 0 0 50px 50px;
+        margin-bottom: 60px;
+    }
+
+    .support-card {
+        background: var(--white);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        padding: 40px;
+        margin-bottom: 30px;
+        border: 1px solid #eee;
+    }
+
+    .btn-primary-cta {
+        background-color: var(--accent);
+        color: var(--white);
+        border: none;
+        padding: 12px 30px;
+        border-radius: 50px;
+        text-decoration: none;
+        font-weight: 600;
+        display: inline-block;
+        transition: transform 0.3s;
+    }
+    
+    .btn-primary-cta:hover {
+        transform: translateY(-3px);
+        color: white;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="support-hero">
+    <div class="container">
+        <h1>Empowering Communities</h1>
+        <p style="font-size: 1.2rem; opacity: 0.9; max-width: 700px; margin: 20px auto 0;">Creating sustainable opportunities for growth and self-reliance.</p>
+    </div>
+</div>
+
+<div class="container mb-5">
+    <div class="support-card">
+        <div class="row align-items-center">
+            <div class="col-md-6 mb-4 mb-md-0">
+                <img src="{% static 'images/second_business_partner.jpeg' %}" alt="Empowerment" class="img-fluid rounded" style="width: 100%; object-fit: cover;">
+            </div>
+            <div class="col-md-6">
+                <h2 style="color: var(--primary); margin-bottom: 20px;">Skills & Mentorship</h2>
+                <p style="color: #666; line-height: 1.8; margin-bottom: 20px;">
+                    Our empowerment programs focus on vocational training, small business grants, and mentorship. We help individuals develop the skills they need to secure employment or start their own businesses.
+                </p>
+                <p style="color: #666; line-height: 1.8; margin-bottom: 30px;">
+                    Your support provides the tools and training necessary for families to achieve financial independence.
+                </p>
+                <a href="{% url 'donate' %}" class="btn-primary-cta">Empower Lives</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

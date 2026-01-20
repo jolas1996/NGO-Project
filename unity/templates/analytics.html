@@ -1,0 +1,676 @@
+{% extends "header_footer.html" %}
+{% load static %}
+
+{% block title %}Analytics | HopeForAll{% endblock %}
+
+{% block content %}
+<style>
+    :root {
+        --primary: #2b7a78;
+        --secondary: #3aafa9;
+        --accent: #ff6b6b;
+        --dark: #17252a;
+        --light: #def2f1;
+        --white: #ffffff;
+        --radius: 12px;
+        --shadow: 0 10px 30px rgba(0,0,0,0.08);
+    }
+
+    .analytics-container {
+        padding: 60px 20px;
+        background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        min-height: calc(100vh - 200px);
+    }
+
+    .analytics-header {
+        text-align: center;
+        margin-bottom: 60px;
+        max-width: 800px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .analytics-header h1 {
+        font-size: 3rem;
+        color: var(--dark);
+        margin-bottom: 15px;
+        font-weight: 800;
+    }
+
+    .analytics-header p {
+        font-size: 1.1rem;
+        color: #666;
+        line-height: 1.6;
+    }
+
+    /* KPI Cards Section */
+    .kpi-section {
+        max-width: 1200px;
+        margin: 0 auto 60px;
+    }
+
+    .kpi-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 25px;
+        margin-bottom: 40px;
+    }
+
+    .kpi-card {
+        background: var(--white);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        padding: 30px;
+        text-align: center;
+        transition: all 0.3s;
+        border-top: 4px solid var(--primary);
+    }
+
+    .kpi-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 40px rgba(0,0,0,0.12);
+    }
+
+    .kpi-card:nth-child(2) {
+        border-top-color: var(--secondary);
+    }
+
+    .kpi-card:nth-child(3) {
+        border-top-color: #4caf50;
+    }
+
+    .kpi-card:nth-child(4) {
+        border-top-color: #ff9800;
+    }
+
+    .kpi-icon {
+        width: 70px;
+        height: 70px;
+        margin: 0 auto 20px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2rem;
+        color: var(--white);
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+    }
+
+    .kpi-card:nth-child(2) .kpi-icon {
+        background: linear-gradient(135deg, var(--secondary), #3aafa9);
+    }
+
+    .kpi-card:nth-child(3) .kpi-icon {
+        background: linear-gradient(135deg, #4caf50, #81c784);
+    }
+
+    .kpi-card:nth-child(4) .kpi-icon {
+        background: linear-gradient(135deg, #ff9800, #ffb74d);
+    }
+
+    .kpi-label {
+        font-size: 0.9rem;
+        color: #666;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: 10px;
+    }
+
+    .kpi-value {
+        font-size: 2.5rem;
+        font-weight: 800;
+        color: var(--dark);
+        margin-bottom: 10px;
+    }
+
+    .kpi-change {
+        font-size: 0.85rem;
+        color: #4caf50;
+    }
+
+    /* Charts Section */
+    .charts-section {
+        max-width: 1200px;
+        margin: 0 auto 60px;
+    }
+
+    .charts-title {
+        font-size: 1.8rem;
+        color: var(--dark);
+        margin-bottom: 30px;
+        font-weight: 700;
+    }
+
+    .charts-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+        gap: 30px;
+        margin-bottom: 40px;
+    }
+
+    .chart-card {
+        background: var(--white);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        padding: 25px;
+    }
+
+    .chart-title {
+        font-size: 1.2rem;
+        color: var(--dark);
+        margin-bottom: 20px;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .chart-title i {
+        color: var(--primary);
+    }
+
+    canvas {
+        max-height: 300px;
+    }
+
+    /* Summary Section */
+    .summary-section {
+        max-width: 1200px;
+        margin: 0 auto 60px;
+    }
+
+    .summary-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 25px;
+    }
+
+    .summary-card {
+        background: var(--white);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        padding: 25px;
+    }
+
+    .summary-card h3 {
+        color: var(--dark);
+        margin-top: 0;
+        margin-bottom: 15px;
+        font-size: 1.2rem;
+    }
+
+    .summary-item {
+        display: flex;
+        justify-content: space-between;
+        padding: 12px 0;
+        border-bottom: 1px solid #eee;
+    }
+
+    .summary-item:last-child {
+        border-bottom: none;
+    }
+
+    .summary-label {
+        color: #666;
+    }
+
+    .summary-value {
+        color: var(--dark);
+        font-weight: 600;
+    }
+
+    /* Impact Stats */
+    .impact-section {
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        color: var(--white);
+        padding: 60px 20px;
+        margin: 60px 0;
+        border-radius: var(--radius);
+        text-align: center;
+    }
+
+    .impact-title {
+        font-size: 2rem;
+        margin-bottom: 40px;
+        font-weight: 700;
+    }
+
+    .impact-stats {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 30px;
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+    .impact-stat {
+        padding: 20px;
+    }
+
+    .impact-stat h4 {
+        font-size: 2.2rem;
+        margin: 10px 0;
+    }
+
+    .impact-stat p {
+        font-size: 0.95rem;
+        opacity: 0.9;
+    }
+
+    /* CTA Section */
+    .cta-section {
+        text-align: center;
+        padding: 40px 20px;
+        background: var(--white);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        max-width: 800px;
+        margin: 0 auto;
+    }
+
+    .cta-section h2 {
+        color: var(--dark);
+        margin-bottom: 15px;
+    }
+
+    .cta-section p {
+        color: #666;
+        margin-bottom: 25px;
+    }
+
+    .cta-buttons {
+        display: flex;
+        gap: 15px;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .btn {
+        padding: 12px 30px;
+        border: none;
+        border-radius: 6px;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s;
+        text-decoration: none;
+        display: inline-block;
+    }
+
+    .btn-primary {
+        background-color: var(--primary);
+        color: var(--white);
+    }
+
+    .btn-primary:hover {
+        background-color: #1e6b68;
+        transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+        background-color: var(--light);
+        color: var(--primary);
+        border: 2px solid var(--primary);
+    }
+
+    .btn-secondary:hover {
+        background-color: var(--primary);
+        color: var(--white);
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+        .charts-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .kpi-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .analytics-header h1 {
+            font-size: 2rem;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .analytics-container {
+            padding: 30px 15px;
+        }
+
+        .kpi-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .analytics-header h1 {
+            font-size: 1.5rem;
+        }
+
+        .impact-stats {
+            grid-template-columns: 1fr;
+        }
+
+        .cta-buttons {
+            flex-direction: column;
+        }
+
+        .btn {
+            width: 100%;
+        }
+    }
+</style>
+
+<div class="analytics-container">
+    <!-- Header -->
+    <div class="analytics-header">
+        <h1>Our Impact Analytics</h1>
+        <p>Discover the real-world impact of our platform and the generous contributions from our community members.</p>
+    </div>
+
+    <!-- KPI Cards -->
+    <div class="kpi-section">
+        <div class="kpi-grid">
+            <div class="kpi-card">
+                <div class="kpi-icon">
+                    <i class="fas fa-dollar-sign"></i>
+                </div>
+                <div class="kpi-label">Total Donations</div>
+                <div class="kpi-value">${{ total_donations|floatformat:0 }}</div>
+                <div class="kpi-change"><i class="fas fa-arrow-up"></i> +12% from last month</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-icon">
+                    <i class="fas fa-users"></i>
+                </div>
+                <div class="kpi-label">Active Users</div>
+                <div class="kpi-value">{{ total_users }}</div>
+                <div class="kpi-change"><i class="fas fa-arrow-up"></i> +8% from last month</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-icon">
+                    <i class="fas fa-handshake"></i>
+                </div>
+                <div class="kpi-label">Volunteers</div>
+                <div class="kpi-value">{{ total_volunteers }}</div>
+                <div class="kpi-change"><i class="fas fa-arrow-up"></i> +15% from last month</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-icon">
+                    <i class="fas fa-envelope"></i>
+                </div>
+                <div class="kpi-label">Subscribers</div>
+                <div class="kpi-value">{{ total_subscribers }}</div>
+                <div class="kpi-change"><i class="fas fa-arrow-up"></i> +5% from last month</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Impact Stats Section -->
+    <div class="impact-section">
+        <h2 class="impact-title">Making a Real Difference</h2>
+        <div class="impact-stats">
+            <div class="impact-stat">
+                <h4>${{ total_donations|floatformat:0 }}</h4>
+                <p>Raised for causes</p>
+            </div>
+            <div class="impact-stat">
+                <h4>{{ total_volunteers }}</h4>
+                <p>Dedicated volunteers</p>
+            </div>
+            <div class="impact-stat">
+                <h4>{{ total_users }}</h4>
+                <p>Community members</p>
+            </div>
+            <div class="impact-stat">
+                <h4>{{ total_subscribers }}</h4>
+                <p>Monthly subscribers</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Charts Section -->
+    <div class="charts-section">
+        <h2 class="charts-title">
+            <i class="fas fa-chart-bar"></i> Platform Metrics
+        </h2>
+        <div class="charts-grid">
+            <div class="chart-card">
+                <h3 class="chart-title">
+                    <i class="fas fa-line-chart"></i> Donation Trends
+                </h3>
+                <canvas id="donationTrendsChart"></canvas>
+            </div>
+            <div class="chart-card">
+                <h3 class="chart-title">
+                    <i class="fas fa-bar-chart"></i> User Growth
+                </h3>
+                <canvas id="userGrowthChart"></canvas>
+            </div>
+            <div class="chart-card">
+                <h3 class="chart-title">
+                    <i class="fas fa-pie-chart"></i> Donation Types
+                </h3>
+                <canvas id="donationTypesChart"></canvas>
+            </div>
+            <div class="chart-card">
+                <h3 class="chart-title">
+                    <i class="fas fa-radar-chart"></i> Engagement
+                </h3>
+                <canvas id="engagementChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <!-- Summary Stats -->
+    <div class="summary-section">
+        <div class="summary-grid">
+            <div class="summary-card">
+                <h3>Monthly Summary</h3>
+                <div class="summary-item">
+                    <span class="summary-label">New Donations:</span>
+                    <span class="summary-value">{{ monthly_donations|default:"0" }}</span>
+                </div>
+                <div class="summary-item">
+                    <span class="summary-label">New Users:</span>
+                    <span class="summary-value">{{ monthly_users|default:"0" }}</span>
+                </div>
+                <div class="summary-item">
+                    <span class="summary-label">New Volunteers:</span>
+                    <span class="summary-value">{{ monthly_volunteers|default:"0" }}</span>
+                </div>
+                <div class="summary-item">
+                    <span class="summary-label">New Subscribers:</span>
+                    <span class="summary-value">{{ monthly_subscribers|default:"0" }}</span>
+                </div>
+            </div>
+
+            <div class="summary-card">
+                <h3>This Week</h3>
+                <div class="summary-item">
+                    <span class="summary-label">Total Engagement:</span>
+                    <span class="summary-value">{{ weekly_engagement|default:"High" }}</span>
+                </div>
+                <div class="summary-item">
+                    <span class="summary-label">Avg Donation:</span>
+                    <span class="summary-value">${{ avg_donation|default:"50.00" }}</span>
+                </div>
+                <div class="summary-item">
+                    <span class="summary-label">Active Volunteers:</span>
+                    <span class="summary-value">{{ active_volunteers|default:"0" }}</span>
+                </div>
+                <div class="summary-item">
+                    <span class="summary-label">Campaign Views:</span>
+                    <span class="summary-value">{{ campaign_views|default:"0" }}</span>
+                </div>
+            </div>
+
+            <div class="summary-card">
+                <h3>Top Categories</h3>
+                <div class="summary-item">
+                    <span class="summary-label">Healthcare:</span>
+                    <span class="summary-value">32%</span>
+                </div>
+                <div class="summary-item">
+                    <span class="summary-label">Education:</span>
+                    <span class="summary-value">28%</span>
+                </div>
+                <div class="summary-item">
+                    <span class="summary-label">Food & Nutrition:</span>
+                    <span class="summary-value">25%</span>
+                </div>
+                <div class="summary-item">
+                    <span class="summary-label">Disaster Relief:</span>
+                    <span class="summary-value">15%</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CTA Section -->
+    <div class="cta-section">
+        <h2>Join Our Movement</h2>
+        <p>Be part of a global community making real impact. Donate, volunteer, or subscribe to our newsletter today.</p>
+        <div class="cta-buttons">
+            <a href="{% url 'donate' %}" class="btn btn-primary">
+                <i class="fas fa-heart"></i> Make a Donation
+            </a>
+            <a href="{% url 'volunteer' %}" class="btn btn-secondary">
+                <i class="fas fa-handshake"></i> Become a Volunteer
+            </a>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.js"></script>
+<script>
+    // Donation Trends Chart
+    const donationTrendsCtx = document.getElementById('donationTrendsChart').getContext('2d');
+    new Chart(donationTrendsCtx, {
+        type: 'line',
+        data: {
+            labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+            datasets: [{
+                label: 'Donation Amount ($)',
+                data: [12000, 15000, 18000, 16000, 20000, 22000, 19000, 24000, 26000, 28000, 30000, 35000],
+                borderColor: '#2b7a78',
+                backgroundColor: 'rgba(43, 122, 120, 0.1)',
+                borderWidth: 3,
+                fill: true,
+                tension: 0.4,
+                pointBackgroundColor: '#2b7a78',
+                pointBorderColor: '#fff',
+                pointBorderWidth: 2,
+                pointRadius: 5
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: true,
+            plugins: {
+                legend: {
+                    display: true,
+                    labels: { font: { size: 12 } }
+                }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    ticks: {
+                        callback: function(value) {
+                            return '$' + value.toLocaleString();
+                        }
+                    }
+                }
+            }
+        }
+    });
+
+    // User Growth Chart
+    const userGrowthCtx = document.getElementById('userGrowthChart').getContext('2d');
+    new Chart(userGrowthCtx, {
+        type: 'bar',
+        data: {
+            labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+            datasets: [{
+                label: 'New Users',
+                data: [45, 52, 60, 58, 75, 82, 70, 88, 95, 105, 110, 120],
+                backgroundColor: '#3aafa9',
+                borderRadius: 6,
+                borderSkipped: false
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: true,
+            plugins: {
+                legend: {
+                    display: true,
+                    labels: { font: { size: 12 } }
+                }
+            }
+        }
+    });
+
+    // Donation Types Chart
+    const donationTypesCtx = document.getElementById('donationTypesChart').getContext('2d');
+    new Chart(donationTypesCtx, {
+        type: 'doughnut',
+        data: {
+            labels: ['Healthcare', 'Education', 'Food & Nutrition', 'Disaster Relief', 'Other'],
+            datasets: [{
+                data: [32, 28, 25, 10, 5],
+                backgroundColor: [
+                    '#2b7a78',
+                    '#3aafa9',
+                    '#4caf50',
+                    '#ff9800',
+                    '#e0e0e0'
+                ],
+                borderColor: '#fff',
+                borderWidth: 3
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: true,
+            plugins: {
+                legend: {
+                    position: 'bottom',
+                    labels: { font: { size: 12 } }
+                }
+            }
+        }
+    });
+
+    // Engagement Chart (Radar)
+    const engagementCtx = document.getElementById('engagementChart').getContext('2d');
+    new Chart(engagementCtx, {
+        type: 'radar',
+        data: {
+            labels: ['Donations', 'Volunteers', 'Subscribers', 'Views', 'Shares'],
+            datasets: [{
+                label: 'Engagement Level',
+                data: [85, 72, 80, 90, 65],
+                borderColor: '#ff6b6b',
+                backgroundColor: 'rgba(255, 107, 107, 0.2)',
+                borderWidth: 2,
+                pointBackgroundColor: '#ff6b6b',
+                pointBorderColor: '#fff',
+                pointBorderWidth: 2,
+                pointRadius: 5
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: true,
+            plugins: {
+                legend: {
+                    display: true,
+                    labels: { font: { size: 12 } }
+                }
+            }
+        }
+    });
+</script>
+
+{% endblock %}

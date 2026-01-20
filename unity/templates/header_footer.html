@@ -1,0 +1,203 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %} {% endblock %}</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" referrerpolicy="no-referrer" />
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #2b7a78;
+            --secondary: #3aafa9;
+            --accent: #ff6b6b;
+            --dark: #17252a;
+            --light: #def2f1;
+            --white: #ffffff;
+            --text-body: #444444;
+            --radius: 12px;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text-body);
+            background-color: #f9fbfb;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        main {
+            flex: 1;
+        }
+
+        /* Navbar Styling */
+        .navbar {
+            background-color: var(--white);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            padding: 15px 0;
+            transition: all 0.3s ease;
+        }
+
+        .navbar-brand {
+            font-weight: 800;
+            color: var(--primary) !important;
+            font-size: 1.5rem;
+            letter-spacing: -0.5px;
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: var(--dark) !important;
+            font-weight: 600;
+            margin: 0 10px;
+            position: relative;
+            transition: color 0.3s;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: var(--primary) !important;
+        }
+
+        .nav-link.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: var(--primary);
+            border-radius: 2px;
+        }
+
+        .btn-nav-donate {
+            background-color: var(--accent);
+            color: white !important;
+            padding: 10px 25px;
+            border-radius: 50px;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(255, 107, 107, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .btn-nav-donate:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(255, 107, 107, 0.4);
+            background-color: #ff5252;
+        }
+
+        /* Global Button Overrides */
+        .btn-primary {
+            background-color: var(--primary);
+            border-color: var(--primary);
+        }
+        .btn-primary:hover {
+            background-color: #236664;
+            border-color: #236664;
+        }
+
+        /* Footer Styling */
+        footer {
+            background-color: var(--dark);
+            color: var(--light);
+            padding-top: 80px;
+            padding-bottom: 30px;
+        }
+
+        footer h5, footer h6 {
+            color: white;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        footer a {
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        footer a:hover {
+            color: var(--secondary);
+        }
+    </style>
+
+    {% block extra_head %}{% endblock extra_head %}
+
+</head>
+
+<body>
+
+  <nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="/">
+            <img src="{% static 'images/charity_logo.jfif' %}" height="40" class="me-2 rounded-circle" alt="HopeForAll logo">
+            HopeForAll
+        </a>
+
+        <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navBar">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div id="navBar" class="collapse navbar-collapse">
+            <ul class="navbar-nav ms-auto align-items-center">
+                <li class="nav-item"><a class="nav-link {% if request.path == '/' %}active{% endif %}" href="{% url 'home' %}">Home</a></li>
+                <li class="nav-item"><a class="nav-link {% if request.path == '/about/' or request.path == '/about' %}active{% endif %}" href="{% url 'about' %}">About</a></li>
+                <li class="nav-item"><a class="nav-link {% if request.path == '/volunteer/' %}active{% endif %}" href="{% url 'volunteer' %}">Volunteer</a></li>
+                <li class="nav-item"><a class="nav-link {% if request.path == '/contact' or request.path == '/contact/' %}active{% endif %}" href="{% url 'contact' %}">Contact</a></li>           
+                <li class="nav-item ms-lg-3"><a class="nav-link btn-nav-donate" href="{% url 'donate' %}">Donate Now</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+    
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    
+    <!-- Shared footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4">
+                    <h5>HopeForAll</h5>
+                    <p class="small">Creating sustainable change through community-led development programs.</p>
+                </div>
+                <div class="col-md-2">
+                    <h6>Links</h6>
+                    <ul class="list-unstyled small">
+                        <li class="mb-2"><a href="{% url 'home' %}">Home</a></li>
+                        <li class="mb-2"><a href="{% url 'about' %}">About</a></li>
+                        <li class="mb-2"><a href="{% url 'donate' %}">Donate</a></li>
+                        <li class="mb-2"><a href="{% url 'contact' %}">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h6>Contact</h6>
+                    <p class="small mb-0">abiolajoseph2017@gmail.com<br>+234-706-503-193</p>
+                </div>
+                <div class="col-md-3">
+                    <h6>Follow</h6>
+                    <div class="d-flex gap-2">
+                        <a href="https://x.com/AbiolaJose23998?t=gihE5Yd0Ruv_M1Vxsp0VeA&s=09" class="text-light fs-5 me-2"><i class="fab fa-twitter"></i></a>
+                        <a href="https://www.facebook.com/olaleye.josephjols" class="text-light fs-5 me-2"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://www.instagram.com/olaleyejosephabiola?igsh=MWM3OTN3a2wxZnI0dQ==" class="text-light fs-5"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center small mt-5 pt-4 border-top border-secondary opacity-50">&copy; {% now "Y" %} HopeForAll. All rights reserved.</div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    {% block extra_scripts %}{% endblock extra_scripts %}
+</body>
+</html>

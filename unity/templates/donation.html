@@ -1,0 +1,522 @@
+{% extends "header_footer.html" %}
+{% load static %}
+{% load humanize %}
+
+{% block title %}Donate — HopeForAll{% endblock title %}
+
+{% block extra_head %}
+<style>
+:root{
+    --primary:#2b7a78;
+    --accent:#ff6b6b;
+    --muted:#6b6b6b;
+    --bg:#f7f9fb;
+    --card:#ffffff;
+    --radius:10px;
+    --shadow: 0 6px 18px rgba(37,44,63,0.08);
+    --glass: rgba(255,255,255,0.6);
+    --max-width:1200px;
+    --container-pad:24px;
+    font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+/* small motion-friendly animation helpers */
+@keyframes gradientMove {
+    0%{ background-position: 0% 50%; }
+    50%{ background-position: 100% 50%; }
+    100%{ background-position: 0% 50%; }
+}
+@keyframes pop {
+    0%{ transform: translateY(0) scale(0.98); }
+    50%{ transform: translateY(-6px) scale(1.03); }
+    100%{ transform: translateY(0) scale(1); }
+}
+@keyframes floaty {
+    0%,100%{ transform: translateY(0); }
+    50%{ transform: translateY(-6px); }
+}
+@keyframes shimmer {
+    0%{ background-position: -150% 0; }
+    100%{ background-position: 150% 0; }
+}
+@keyframes fadeUp {
+    0%{ opacity:0; transform: translateY(8px); }
+    100%{ opacity:1; transform: translateY(0); }
+}
+
+/* Layout container */
+.container{
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 0 var(--container-pad);
+}
+
+/* Page sections */
+.donation-hero{
+    background: linear-gradient(135deg, rgba(43,122,120,0.95), rgba(46,204,113,0.12));
+    background-size: 200% 200%;
+    animation: gradientMove 12s ease infinite;
+    color: #fff;
+    padding: 56px 0;
+    border-bottom-left-radius: 32px;
+    border-bottom-right-radius: 32px;
+    box-shadow: 0 8px 30px rgba(43,122,120,0.08);
+}
+.donation-hero h2{
+    margin:0 0 8px;
+    font-size: clamp(20px, 3.6vw, 34px);
+    font-weight:700;
+    letter-spacing: -0.02em;
+}
+.donation-hero p{
+    margin:0;
+    max-width:780px;
+    color: rgba(255,255,255,0.9);
+    font-size: 15px;
+}
+
+/* Main donation layout */
+.donation-section{
+    margin-top: 28px;
+    padding: 48px 0 80px;
+    background: var(--bg);
+}
+.donation-section .container{
+    display: grid;
+    grid-template-columns: 1fr 380px;
+    gap: 28px;
+    align-items: start;
+}
+
+/* Cards */
+.donation-options,
+.donation-impact{
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 22px;
+    box-shadow: var(--shadow);
+}
+
+/* Section titles */
+.section-title h2{
+    margin:0 0 14px;
+    font-size: 20px;
+    color: #263238;
+}
+
+/* Amount options */
+.donation-amount h3,
+.donation-type h3,
+.payment-method h3,
+.personal-info h3{
+    margin: 8px 0 12px;
+    font-size: 16px;
+    color: #1f2a2a;
+}
+.amount-options{
+    display:flex;
+    gap:12px;
+    flex-wrap:wrap;
+}
+.amount-option{
+    background: linear-gradient(180deg,#fff,#fbfdfe);
+    border:1px solid #e6eef0;
+    padding:12px 14px;
+    border-radius: 10px;
+    width: 120px;
+    cursor:pointer;
+    display:flex;
+    flex-direction:column;
+    align-items:flex-start;
+    gap:6px;
+    transition: transform .16s ease, box-shadow .16s ease, border-color .12s ease;
+    will-change: transform, box-shadow;
+}
+.amount-option .amount{
+    font-weight:700;
+    color:#13333a;
+    font-size:16px;
+}
+.amount-option .impact{
+    font-size:12px;
+    color:var(--muted);
+}
+.amount-option:hover{ transform: translateY(-4px); box-shadow: 0 8px 20px rgba(33,50,56,0.06); }
+.amount-option.selected{
+    border-color: rgba(43,122,120,0.18);
+    box-shadow: 0 12px 30px rgba(43,122,120,0.08);
+    background: linear-gradient(90deg, rgba(43,122,120,0.04), #fff);
+    animation: pop .28s cubic-bezier(.2,.9,.2,1);
+}
+
+/* Custom amount input */
+.custom-amount label{ font-size:13px; color:var(--muted); display:block; margin-bottom:8px; }
+.amount-input{
+    display:flex;
+    align-items:center;
+}
+.amount-input .currency{
+    position:absolute;
+    left:12px;
+    top:50%;
+    transform:translateY(-50%);
+    color:var(--muted);
+    font-weight:700;
+}
+#custom-amount{
+    width:160px;
+    padding:10px 12px 10px 28px;
+    border-radius:8px;
+    border:1px solid #e3e8ea;
+    background:#fff;
+    outline:none;
+    transition: box-shadow .12s ease, border-color .12s ease, transform .12s ease;
+}
+#custom-amount:focus{ border-color:var(--primary); box-shadow: 0 6px 18px rgba(43,122,120,0.08); transform: translateY(-2px); }
+
+/* Donation type */
+.type-options{
+    display:flex;
+    gap:12px;
+}
+.type-option{
+    display:flex;
+    gap:10px;
+    align-items:center;
+    padding:10px 12px;
+    border-radius:8px;
+    cursor:pointer;
+    border:1px solid #edf4f4;
+    color:#26504f;
+    transition: transform .12s ease, box-shadow .12s ease, border-color .12s ease;
+}
+.type-option i{ font-size:18px; color:var(--primary); }
+.type-option.selected{
+    background: linear-gradient(90deg, rgba(43,122,120,0.06), rgba(255,255,255,0.02));
+    border-color: rgba(43,122,120,0.14);
+    box-shadow: 0 8px 24px rgba(43,122,120,0.04);
+    transform: translateY(-4px);
+}
+
+/* Payment options */
+.payment-options{
+    display:flex;
+    gap:12px;
+    margin-bottom:16px;
+}
+.payment-option{
+    display:flex;
+    gap:10px;
+    align-items:center;
+    padding:10px 12px;
+    border-radius:8px;
+    cursor:pointer;
+    border:1px solid #eef6f6;
+    color:#213535;
+    min-width:92px;
+    justify-content:center;
+    transition: transform .12s ease, box-shadow .12s ease, border-color .12s ease;
+}
+.payment-option i{ font-size:18px; color:#2b7a78; }
+.payment-option.selected{
+    background: linear-gradient(90deg,#f6fffb,#fff);
+    border-color: rgba(43,122,120,0.12);
+    box-shadow: 0 10px 28px rgba(43,122,120,0.04);
+    transform: translateY(-4px);
+}
+
+/* Payment form */
+.payment-form{ display:none; margin-top:6px; }
+.payment-form.active{ display:block; }
+.form-group{ margin-bottom:12px; display:flex; flex-direction:column; gap:6px; }
+.form-row{ display:flex; gap:12px; }
+.form-row .form-group{ flex:1; }
+label{ font-size:13px; color:var(--muted); }
+input[type="text"], input[type="number"]{
+    padding:10px 12px;
+    border-radius:8px;
+    border:1px solid #e7eef0;
+    background:#fff;
+    font-size:14px;
+    outline:none;
+    transition: box-shadow .12s ease, border-color .12s ease, transform .08s linear;
+}
+input:focus{ border-color:var(--primary); box-shadow: 0 8px 22px rgba(43,122,120,0.06); transform: translateY(-2px); }
+
+/* Security badge & donate button */
+.security-badge{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    background: linear-gradient(90deg,#ffffff,#fbfffe);
+    padding:10px;
+    border-radius:8px;
+    border:1px solid #eef7f6;
+    position:relative;
+    overflow:hidden;
+}
+.security-badge i{ font-size:20px; color:var(--primary); }
+.security-badge small{ color:var(--muted); }
+/* subtle shimmer line */
+.security-badge::after{
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,0.5), rgba(255,255,255,0));
+    background-size: 200% 100%;
+    mix-blend-mode: screen;
+    opacity: 0.6;
+    transform: translateX(-100%);
+    animation: shimmer 2.2s linear infinite;
+    transition: opacity .12s;
+    border-radius: inherit;
+}
+
+/* Donate button */
+.donate-button{
+    margin-top:14px;
+    background: linear-gradient(90deg,var(--primary), #2db39a);
+    color:#fff;
+    border:0;
+    padding:12px 18px;
+    border-radius:10px;
+    cursor:pointer;
+    font-weight:600;
+    display:inline-flex;
+    gap:8px;
+    align-items:center;
+    box-shadow: 0 12px 28px rgba(45,179,154,0.12);
+    transition: transform .12s ease, box-shadow .12s ease, opacity .12s ease;
+    will-change: transform, box-shadow;
+}
+.donate-button:hover{ transform: translateY(-3px) scale(1.02); box-shadow: 0 18px 36px rgba(45,179,154,0.14); }
+.donate-button:disabled{ opacity:0.7; cursor:not-allowed; transform:none; }
+
+/* Impact column */
+.impact-items{ display:flex; flex-direction:column; gap:12px; margin-top:8px; }
+.impact-item{
+    display:flex;
+    gap:12px;
+    align-items: flex-start;
+}
+.impact-icon{
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: rgba(43,122,120,0.1);
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+.impact-text h4{
+    font-size: 15px;
+    font-weight: 700;
+    margin: 0 0 4px;
+    color: #263238;
+}
+.impact-text p{
+    font-size: 13px;
+    color: var(--muted);
+    margin: 0;
+    line-height: 1.4;
+}
+.testimonial{
+    background: #f4f8f9;
+    padding: 20px;
+    border-radius: 12px;
+    margin-top: 24px;
+}
+.testimonial-content p{
+    font-style: italic;
+    color: #546e7a;
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+.testimonial-author{
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--primary);
+}
+</style>
+{% endblock extra_head %}
+
+{% block content %}
+
+<!-- Hero -->
+<section class="donation-hero">
+    <div class="container">
+        <h2>Your Donation Changes Lives</h2>
+        <p>Every contribution, no matter the size, helps us provide essential services to communities in need around the world.</p>
+    </div>
+</section>
+
+<!-- Donation Section -->
+<section class="donation-section">
+    <div class="container">
+        <div class="donation-options">
+            <form id="donation-form" method="POST" action="{% url 'donate' %}">
+                {% csrf_token %}
+                <input type="hidden" name="amount" id="hidden-amount">
+                <input type="hidden" name="donation_type" id="hidden-type" value="one-time">
+                <input type="hidden" name="payment_method" id="hidden-method" value="card">
+
+                <div class="section-title"><h2>Make a Donation</h2></div>
+
+                <div class="donation-amount">
+                    <h3>Select Donation Amount</h3>
+                    <div class="amount-options">
+                        <div class="amount-option" data-amount="25"><div class="amount">$25</div><div class="impact">Provides meals for 5 children</div></div>
+                        <div class="amount-option" data-amount="50"><div class="amount">$50</div><div class="impact">School supplies for 10 students</div></div>
+                        <div class="amount-option" data-amount="100"><div class="amount">$100</div><div class="impact">Medical supplies for a village</div></div>
+                    </div>
+
+                    <div class="custom-amount">
+                        <label for="custom-amount">Or Enter Custom Amount</label>
+                        <div class="amount-input" style="position:relative">
+                            <span class="currency">$</span>
+                            <input type="number" id="custom-amount" placeholder="Enter amount" min="1">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="personal-info">
+                    <h3>Your Information</h3>
+                    <div class="form-row">
+                        <div class="form-group"><label for="first_name">First Name</label><input type="text" name="first_name" id="first_name" required placeholder="Jane"></div>
+                        <div class="form-group"><label for="last_name">Last Name</label><input type="text" name="last_name" id="last_name" required placeholder="Doe"></div>
+                    </div>
+                    <div class="form-group"><label for="email">Email Address</label><input type="email" name="email" id="email" required placeholder="jane@example.com"></div>
+                </div>
+
+                <div class="donation-type">
+                    <h3>Donation Type</h3>
+                    <div class="type-options">
+                        <div class="type-option selected" data-type="one-time"><i class="fas fa-hand-holding-heart"></i><div>One-Time</div></div>
+                        <div class="type-option" data-type="monthly"><i class="fas fa-calendar-alt"></i><div>Monthly</div></div>
+                    </div>
+                </div>
+
+                <div class="payment-method">
+                    <h3>Payment Method</h3>
+                    <div class="payment-options">
+                        <div class="payment-option selected" data-method="card"><i class="far fa-credit-card"></i><div>Card</div></div>
+                        <div class="payment-option" data-method="paypal"><i class="fab fa-cc-paypal"></i><div>PayPal</div></div>
+                        <div class="payment-option" data-method="bank"><i class="fas fa-university"></i><div>Bank Transfer</div></div>
+                    </div>
+
+                    <div class="payment-form active" id="card-form">
+                        <div class="form-group"><label for="card-name">Name on Card</label><input type="text" name="card_name" id="card-name" placeholder="John Doe"></div>
+                        <div class="form-group"><label for="card-number">Card Number</label><input type="text" name="card_number" id="card-number" placeholder="1234 5678 9012 3456"></div>
+                        <div class="form-row"><div class="form-group"><label for="expiry-date">Expiry Date</label><input type="text" name="expiry_date" id="expiry-date" placeholder="MM/YY"></div><div class="form-group"><label for="cvv">CVV</label><input type="text" name="cvv" id="cvv" placeholder="123"></div></div>
+                    </div>
+                    
+                    <div class="payment-form" id="paypal-form">
+                        <div class="form-group"><p style="font-size:14px; color:#666;">You will be redirected to PayPal to complete your donation securely.</p></div>
+                    </div>
+                    
+                    <div class="payment-form" id="bank-form">
+                        <div class="form-group"><p style="font-size:14px; color:#666;">Bank Transfer Instructions will be emailed to you upon submission.</p></div>
+                    </div>
+
+                    <div class="security-badge" style="margin-top:16px"><i class="fas fa-shield-alt"></i><div><div>Secure Donation</div><small>Your payment information is encrypted and secure</small></div></div>
+
+                    <button type="submit" class="donate-button mt-3"><i class="fas fa-heart"></i> Donate Now</button>
+                </div>
+            </form>
+        </div>
+
+        <div class="donation-impact">
+            <div class="section-title"><h2>Your Impact</h2></div>
+            <div class="impact-items">
+                <div class="impact-item"><div class="impact-icon"><i class="fas fa-graduation-cap"></i></div><div class="impact-text"><h4>Education for All</h4><p>Your donation helps provide quality education to children.</p></div></div>
+                <div class="impact-item"><div class="impact-icon"><i class="fas fa-heartbeat"></i></div><div class="impact-text"><h4>Healthcare Access</h4><p>Funds medical services and supplies for remote areas.</p></div></div>
+                <div class="impact-item"><div class="impact-icon"><i class="fas fa-tint"></i></div><div class="impact-text"><h4>Clean Water</h4><p>Supports clean water initiatives.</p></div></div>
+            </div>
+
+            <div class="testimonial mt-4"><div class="section-title"><h2>Donor Testimonials</h2></div><div class="testimonial-content"><p>"I've been donating monthly for 3 years. Seeing the impact reports makes me confident my money is making a real difference."</p><div class="testimonial-author"><strong>- Sarah Johnson</strong></div></div></div>
+        </div>
+    </div>
+</section>
+
+{% endblock content %}
+
+{% block extra_scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const form = document.getElementById('donation-form');
+    const amountOptions = document.querySelectorAll('.amount-option');
+    const customAmountInput = document.getElementById('custom-amount');
+    const hiddenAmount = document.getElementById('hidden-amount');
+    const hiddenType = document.getElementById('hidden-type');
+    const hiddenMethod = document.getElementById('hidden-method');
+    
+    // Amount Selection
+    amountOptions.forEach(option => {
+        option.addEventListener('click', function() {
+            amountOptions.forEach(o => o.classList.remove('selected'));
+            this.classList.add('selected');
+            customAmountInput.value = '';
+            hiddenAmount.value = this.getAttribute('data-amount');
+        });
+    });
+
+    if(customAmountInput) {
+        customAmountInput.addEventListener('input', function() {
+            amountOptions.forEach(o => o.classList.remove('selected'));
+            hiddenAmount.value = this.value;
+        });
+        customAmountInput.addEventListener('focus', function() {
+            amountOptions.forEach(o => o.classList.remove('selected'));
+        });
+    }
+
+    // Type Selection
+    const typeOptions = document.querySelectorAll('.type-option');
+    typeOptions.forEach(opt => {
+        opt.addEventListener('click', function() {
+            typeOptions.forEach(o => o.classList.remove('selected'));
+            this.classList.add('selected');
+            hiddenType.value = this.getAttribute('data-type');
+        });
+    });
+
+    // Payment Method Selection
+    const paymentOptions = document.querySelectorAll('.payment-option');
+    const paymentForms = document.querySelectorAll('.payment-form');
+    
+    paymentOptions.forEach(option => {
+        option.addEventListener('click', function() {
+            const method = this.getAttribute('data-method');
+            paymentOptions.forEach(o => o.classList.remove('selected'));
+            this.classList.add('selected');
+            hiddenMethod.value = method;
+            
+            paymentForms.forEach(f => f.classList.remove('active'));
+            const activeForm = document.getElementById(method + '-form');
+            if(activeForm) activeForm.classList.add('active');
+        });
+    });
+
+    // Form Submission
+    if(form) {
+        form.addEventListener('submit', function(e) {
+            if(!hiddenAmount.value || hiddenAmount.value <= 0) {
+                e.preventDefault();
+                alert('Please select or enter a valid donation amount.');
+                if(customAmountInput) customAmountInput.focus();
+                return;
+            }
+            
+            const btn = form.querySelector('.donate-button');
+            if(btn) {
+                btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Processing...';
+                btn.disabled = true;
+            }
+        });
+    }
+});
+</script>
+{% endblock extra_scripts %}

@@ -1,0 +1,192 @@
+{% extends 'header_footer.html' %}
+
+{% load static %}
+{% load humanize %}
+
+{% block title %} sign up {% endblock title %}
+
+{% block content  %}
+<style>
+    .signup-container {
+        max-width: 600px;
+        margin: 40px auto;
+        padding: 30px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border-radius: 10px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    }
+
+    .signup-container h1 {
+        color: white;
+        text-align: center;
+        font-size: 2.5rem;
+        margin-bottom: 10px;
+        font-weight: bold;
+    }
+
+    .signup-container p {
+        color: rgba(255, 255, 255, 0.9);
+        text-align: center;
+        margin-bottom: 30px;
+        font-size: 1rem;
+    }
+
+    form {
+        max-width: 600px;
+        margin: 30px auto;
+        padding: 30px;
+        background: white;
+        border-radius: 10px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .form-group {
+        margin-bottom: 20px;
+    }
+
+    .form-control, .form-control-check, select {
+        border: 1px solid #ddd;
+        border-radius: 5px;
+        padding: 10px;
+        font-size: 1rem;
+    }
+
+    .form-control:focus, select:focus {
+        border-color: #667eea;
+        box-shadow: 0 0 5px rgba(102, 126, 234, 0.3);
+        outline: none;
+    }
+
+    label {
+        font-weight: 600;
+        color: #333;
+    }
+
+    .btn-success {
+        background-color: #667eea;
+        border: none;
+        padding: 12px 40px;
+        font-size: 1.1rem;
+    }
+
+    .btn-success:hover {
+        background-color: #764ba2;
+    }
+
+</style>
+
+<div class="signup-container">
+    <div class="signup-header">
+        <h1>Admin Registration</h1>
+        <p>Create your account to manage the platform</p>
+    </div>
+
+    <div class="form-wrapper">
+        <!-- Profile Picture Section -->
+        <div class="profile-pic-section">
+            <div class="profile-pic-container" onclick="document.getElementById('upload_file').click();">
+                <img src="#" id="my_image" alt="Upload profile picture">
+            </div>
+            <input type="file" name="fileToUpload" onchange="select_image()" id="upload_file" accept="image/*">
+            <div class="upload-text">Click to upload your passport photograph</div>
+        </div>
+
+        <script>
+            function select_image(){
+                var file = document.getElementById('upload_file');
+                var my_image = document.getElementById('my_image');
+                if(file.files && file.files[0]) {
+                    my_image.src = URL.createObjectURL(file.files[0]);
+                }
+            }
+        </script>
+
+        <!-- Main Form -->
+        <form action="" method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            <!-- Full Width Fields -->
+            <div class="form-group full-width">
+                <label for="name">Full Name</label>
+                <input type="text" id="name" name="name" class="form-control" placeholder="Enter your full name" required />
+            </div>
+
+            <!-- Two Column Layout -->
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" class="form-control" placeholder="your@email.com" required />
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" name="phone" class="form-control" placeholder="+234 (0)..." required />
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="dob">Date of Birth</label>
+                    <input type="date" id="dob" name="dob" class="form-control" required />
+                </div>
+
+                <div class="form-group">
+                    <label for="gender">Gender</label>
+                    <select id="gender" name="gender" class="form-control" required>
+                        <option hidden selected disabled>Select Gender</option>
+                        <option value="Female">Female</option>
+                        <option value="Male">Male</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Passport Holder Radio -->
+            <div class="form-group full-width">
+                <label>Passport Holder</label>
+                <div class="radio-group">
+                    <div class="radio-wrapper">
+                        <input type="radio" id="ph_yes" name="ph" value="Yes" required />
+                        <label for="ph_yes">Yes</label>
+                    </div>
+                    <div class="radio-wrapper">
+                        <input type="radio" id="ph_no" name="ph" value="No" required />
+                        <label for="ph_no">No</label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Location -->
+            <div class="form-group full-width">
+                <label for="location">Location</label>
+                <select id="location" name="location" class="form-control" required>
+                    <option hidden selected disabled>Select Location</option>
+                    <option value="Lagos">Lagos</option>
+                    <option value="Abuja">Abuja</option>
+                    <option value="Oyo">Oyo</option>
+                    <option value="Enugu">Enugu</option>
+                </select>
+            </div>
+
+            <!-- Username and Password -->
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" name="username" class="form-control" placeholder="Choose a username" required />
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" class="form-control" placeholder="Create a strong password" required />
+                </div>
+            </div>
+
+            <!-- Submit Button -->
+            <div class="btn-container">
+                <button type="submit" class="btn-success">Create Account</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+{% endblock content %}

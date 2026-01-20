@@ -1,0 +1,272 @@
+{% extends "header_footer.html" %}
+{% load static %}
+{% load humanize %}
+
+{% block title %}Admin Login{% endblock title %}
+
+{% block content %}
+
+<style>
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+    }
+
+    .login-wrapper {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: calc(100vh - 200px);
+        padding: 30px 15px;
+    }
+
+    .login-container {
+        background: white;
+        border-radius: 15px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+        width: 100%;
+        max-width: 450px;
+        padding: 50px 40px;
+        animation: slideIn 0.5s ease-out;
+    }
+
+    @keyframes slideIn {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .login-header {
+        text-align: center;
+        margin-bottom: 40px;
+    }
+
+    .login-header h1 {
+        font-size: 2rem;
+        color: #333;
+        margin: 0;
+        font-weight: 700;
+    }
+
+    .login-header p {
+        color: #999;
+        font-size: 0.95rem;
+        margin-top: 8px;
+    }
+
+    .form-group {
+        margin-bottom: 25px;
+        position: relative;
+    }
+
+    .form-group label {
+        display: block;
+        font-weight: 600;
+        color: #333;
+        margin-bottom: 8px;
+        font-size: 0.95rem;
+    }
+
+    .input-wrapper {
+        position: relative;
+        display: flex;
+        align-items: center;
+    }
+
+    .input-wrapper i {
+        position: absolute;
+        left: 15px;
+        color: #667eea;
+        font-size: 1.1rem;
+    }
+
+    .form-control {
+        width: 100%;
+        border: 2px solid #e0e0e0;
+        border-radius: 8px;
+        padding: 14px 15px 14px 45px;
+        font-size: 1rem;
+        font-family: inherit;
+        transition: all 0.3s ease;
+        background-color: #fafafa;
+    }
+
+    .form-control:focus {
+        outline: none;
+        border-color: #667eea;
+        background-color: white;
+        box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    }
+
+    .form-control::placeholder {
+        color: #bbb;
+    }
+
+    .password-toggle {
+        position: absolute;
+        right: 15px;
+        cursor: pointer;
+        color: #667eea;
+        font-size: 1.1rem;
+        transition: color 0.3s ease;
+    }
+
+    .password-toggle:hover {
+        color: #764ba2;
+    }
+
+    .btn-login {
+        width: 100%;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border: none;
+        padding: 14px;
+        font-size: 1.1rem;
+        font-weight: 700;
+        color: white;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-top: 10px;
+    }
+
+    .btn-login:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+    }
+
+    .btn-login:active {
+        transform: translateY(0);
+    }
+
+    .form-footer {
+        margin-top: 30px;
+        text-align: center;
+    }
+
+    .forgot-password {
+        display: block;
+        color: #667eea;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 0.95rem;
+        transition: all 0.3s ease;
+        margin-bottom: 15px;
+    }
+
+    .forgot-password:hover {
+        color: #764ba2;
+        text-decoration: underline;
+    }
+
+    .divider {
+        height: 1px;
+        background: #e0e0e0;
+        margin: 25px 0 20px 0;
+    }
+
+    .signup-link {
+        color: #666;
+        font-size: 0.95rem;
+    }
+
+    .signup-link a {
+        color: #667eea;
+        text-decoration: none;
+        font-weight: 700;
+        transition: color 0.3s ease;
+    }
+
+    .signup-link a:hover {
+        color: #764ba2;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 480px) {
+        .login-container {
+            padding: 40px 25px;
+        }
+
+        .login-header h1 {
+            font-size: 1.6rem;
+        }
+
+        .form-control {
+            padding: 12px 12px 12px 40px;
+            font-size: 1rem;
+        }
+    }
+</style>
+
+<div class="login-wrapper">
+    <div class="login-container">
+        <!-- Header -->
+        <div class="login-header">
+            <h1>Welcome Back</h1>
+            <p>Admin Portal Login</p>
+        </div>
+
+        <!-- Login Form -->
+        <form action="" method="POST">
+            {% csrf_token %}
+
+            <!-- Username Field -->
+            <div class="form-group">
+                <label for="username">Username</label>
+                <div class="input-wrapper">
+                    <i class="fa fa-user"></i>
+                    <input type="text" id="username" name="username" class="form-control" placeholder="Enter your username" required>
+                </div>
+            </div>
+
+            <!-- Password Field -->
+            <div class="form-group">
+                <label for="password">Password</label>
+                <div class="input-wrapper">
+                    <i class="fa fa-lock"></i>
+                    <input type="password" id="get_password" name="password" class="form-control" placeholder="Enter your password" required>
+                    <i class="fa fa-eye-slash password-toggle" id="get_eye" onclick="show_password()"></i>
+                </div>
+            </div>
+
+            <!-- Login Button -->
+            <button class="btn-login" type="submit">Login</button>
+
+            <!-- Form Footer -->
+            <div class="form-footer">
+                <a href="/reset_password" class="forgot-password">Forgot Password?</a>
+                <div class="divider"></div>
+                <div class="signup-link">
+                    Don't have an account? <a href="/admin_signup">Sign Up Here</a>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    function show_password() {
+        var get_eye = document.getElementById("get_eye");
+        var get_password = document.getElementById("get_password");
+        
+        if (get_password.type === "password") {
+            get_password.type = "text";
+            get_eye.classList.replace("fa-eye-slash", "fa-eye");
+        } else {
+            get_password.type = "password";
+            get_eye.classList.replace("fa-eye", "fa-eye-slash");
+        }
+    }
+</script>
+
+{% endblock content %} 

@@ -1,0 +1,349 @@
+{% extends "header_footer.html" %}
+{% load static %}
+
+{% block title %}About Us — HopeForAll{% endblock %}
+
+{% block extra_head %}
+<!-- AOS ANIMATION CSS -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+
+<style>
+    /* Consistent Theme Variables */
+    :root {
+        --primary: #2b7a78;
+        --secondary: #3aafa9;
+        --accent: #ff6b6b;
+        --dark: #17252a;
+        --light: #def2f1;
+        --white: #ffffff;
+        --radius: 12px;
+        --shadow: 0 10px 30px rgba(0,0,0,0.08);
+    }
+
+    /* Typography & Base */
+    body {
+        font-family: "Inter", system-ui, -apple-system, sans-serif;
+        color: #444;
+        line-height: 1.7;
+    }
+
+    h1, h2, h3, h4, h5 {
+        color: var(--dark);
+        font-weight: 700;
+    }
+
+    .text-primary { color: var(--primary) !important; }
+    .bg-light { background-color: var(--light) !important; }
+
+    /* Hero Section */
+    .about-hero {
+        position: relative;
+        background: linear-gradient(135deg, rgba(43,122,120,0.9), rgba(58,175,169,0.8)), url('{% static "images/jesus is lord.jfif" %}') center/cover no-repeat;
+        padding: 140px 0 100px;
+        color: var(--white);
+        text-align: center;
+        border-radius: 0 0 50px 50px;
+        margin-bottom: 60px;
+    }
+
+    .about-hero h1 {
+        color: var(--white);
+        font-size: clamp(2.5rem, 5vw, 3.5rem);
+        margin-bottom: 20px;
+    }
+
+    .about-hero p {
+        font-size: 1.2rem;
+        opacity: 0.9;
+        max-width: 700px;
+        margin: 0 auto;
+    }
+
+    /* Section Styling */
+    .section-padding {
+        padding: 80px 0;
+    }
+
+    .section-title {
+        text-align: center;
+        margin-bottom: 50px;
+    }
+
+    .section-title h2 {
+        font-size: 2.2rem;
+        margin-bottom: 15px;
+        position: relative;
+        display: inline-block;
+    }
+    
+    .section-title h2::after {
+        content: '';
+        display: block;
+        width: 60px;
+        height: 4px;
+        background: var(--accent);
+        margin: 10px auto 0;
+        border-radius: 2px;
+    }
+
+    /* Cards */
+    .feature-card {
+        background: var(--white);
+        padding: 40px 30px;
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        transition: transform 0.3s ease;
+        height: 100%;
+        border: 1px solid #eee;
+    }
+
+    .feature-card:hover {
+        transform: translateY(-10px);
+        border-color: transparent;
+    }
+
+    .feature-icon {
+        font-size: 2.5rem;
+        color: var(--secondary);
+        margin-bottom: 20px;
+    }
+
+    /* Team Cards */
+    .team-card {
+        border: none;
+        border-radius: var(--radius);
+        overflow: hidden;
+        box-shadow: var(--shadow);
+        transition: transform 0.3s ease;
+        background: var(--white);
+    }
+
+    .team-card:hover {
+        transform: translateY(-10px);
+    }
+
+    .team-img-wrapper {
+        height: 280px;
+        overflow: hidden;
+    }
+
+    .team-img-wrapper img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.5s ease;
+    }
+
+    .team-card:hover .team-img-wrapper img {
+        transform: scale(1.05);
+    }
+
+    .team-body {
+        padding: 25px;
+        text-align: center;
+    }
+
+    .team-role {
+        color: var(--primary);
+        font-weight: 600;
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-top: 5px;
+    }
+
+    /* CTA Section */
+    .cta-section {
+        background: var(--primary);
+        color: var(--white);
+        padding: 80px 0;
+        text-align: center;
+        border-radius: 20px;
+        margin: 60px 0;
+    }
+
+    .btn-cta {
+        background: var(--accent);
+        color: var(--white);
+        padding: 15px 40px;
+        border-radius: 50px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        display: inline-block;
+        margin-top: 20px;
+        border: none;
+    }
+
+    .btn-cta:hover {
+        background: #ff5252;
+        transform: translateY(-3px);
+        box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        color: var(--white);
+    }
+
+    /* Image Styling */
+    .story-img {
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<!-- Hero -->
+<div class="about-hero">
+    <div class="container">
+        <h1 data-aos="fade-down">About Us</h1>
+        <p data-aos="fade-up" data-aos-delay="100">Empowering communities. Transforming lives. Building a future where hope prevails.</p>
+    </div>
+</div>
+
+<!-- Our Story -->
+<section class="section-padding">
+    <div class="container">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-6" data-aos="fade-right">
+                <img src="{% static 'images/second_business_partner.jpeg' %}" class="img-fluid story-img" alt="Our Story">
+            </div>
+            <div class="col-lg-6" data-aos="fade-left">
+                <h2 class="mb-4" style="color: var(--primary);">Our Story</h2>
+                <p class="lead text-muted mb-4">HopeForAll Foundation was founded with a mission to bring hope, education, and support to underserved communities.</p>
+                <p>We believe that every individual deserves the opportunity to thrive. Through sustainable development projects, healthcare initiatives, and skill-building programs, we are working hand-in-hand with communities to create lasting change.</p>
+                <p>What started as a small local initiative has grown into a movement, driven by compassion and the unshakeable belief that together, we can make a difference.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Mission & Vision -->
+<section class="section-padding bg-light">
+    <div class="container">
+        <div class="section-title" data-aos="fade-up">
+            <h2>Mission & Vision</h2>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-6" data-aos="fade-up" data-aos-delay="100">
+                <div class="feature-card text-center">
+                    <div class="feature-icon"><i class="fas fa-bullseye"></i></div>
+                    <h3>Our Mission</h3>
+                    <p>To empower communities through education, healthcare, and sustainable development, providing the tools and resources needed to break the cycle of poverty.</p>
+                </div>
+            </div>
+            <div class="col-md-6" data-aos="fade-up" data-aos-delay="200">
+                <div class="feature-card text-center">
+                    <div class="feature-icon"><i class="fas fa-eye"></i></div>
+                    <h3>Our Vision</h3>
+                    <p>A world where every individual has equal opportunities for a brighter future, where compassion leads to action, and where hope is accessible to all.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Core Values -->
+<section class="section-padding">
+    <div class="container">
+        <div class="section-title" data-aos="fade-up">
+            <h2>Our Core Values</h2>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-3 col-sm-6" data-aos="zoom-in" data-aos-delay="100">
+                <div class="feature-card text-center">
+                    <div class="feature-icon" style="color: #e63946;"><i class="fas fa-heart"></i></div>
+                    <h5>Compassion</h5>
+                    <p class="small text-muted mb-0">We serve with kindness and empathy in everything we do.</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-sm-6" data-aos="zoom-in" data-aos-delay="200">
+                <div class="feature-card text-center">
+                    <div class="feature-icon" style="color: var(--primary);"><i class="fas fa-handshake"></i></div>
+                    <h5>Integrity</h5>
+                    <p class="small text-muted mb-0">We uphold transparency, honesty, and accountability.</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-sm-6" data-aos="zoom-in" data-aos-delay="300">
+                <div class="feature-card text-center">
+                    <div class="feature-icon" style="color: var(--secondary);"><i class="fas fa-users"></i></div>
+                    <h5>Community</h5>
+                    <p class="small text-muted mb-0">We work hand-in-hand with the people we serve.</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-sm-6" data-aos="zoom-in" data-aos-delay="400">
+                <div class="feature-card text-center">
+                    <div class="feature-icon" style="color: #f4a261;"><i class="fas fa-lightbulb"></i></div>
+                    <h5>Innovation</h5>
+                    <p class="small text-muted mb-0">We create sustainable solutions to real-world problems.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Team -->
+<section class="section-padding bg-light">
+    <div class="container">
+        <div class="section-title" data-aos="fade-up">
+            <h2>Meet Our Team</h2>
+        </div>
+        <div class="row g-4 justify-content-center">
+            <div class="col-md-4 col-sm-6" data-aos="fade-up" data-aos-delay="100">
+                <div class="team-card">
+                    <div class="team-img-wrapper">
+                        <img src="{% static 'images/second_business_partner.jpeg' %}" alt="Dr. Mary Johnson">
+                    </div>
+                    <div class="team-body">
+                        <h5>Dr. Mary Johnson</h5>
+                        <div class="team-role">Founder & Director</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 col-sm-6" data-aos="fade-up" data-aos-delay="200">
+                <div class="team-card">
+                    <div class="team-img-wrapper">
+                        <img src="{% static 'images/1756211271345.jpeg' %}" alt="Samuel Adeyemi">
+                    </div>
+                    <div class="team-body">
+                        <h5>Samuel Adeyemi</h5>
+                        <div class="team-role">Program Manager</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 col-sm-6" data-aos="fade-up" data-aos-delay="300">
+                <div class="team-card">
+                    <div class="team-img-wrapper">
+                        <img src="{% static 'images/gen.jpeg' %}" alt="Grace Nnaji">
+                    </div>
+                    <div class="team-body">
+                        <h5>Grace Nnaji</h5>
+                        <div class="team-role">Community Liaison</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<div class="container">
+    <div class="cta-section" data-aos="zoom-in">
+        <h2 class="text-white">Join Us in Making a Difference</h2>
+        <p class="lead mb-0">Be part of a movement that changes lives forever.</p>
+        <a href="{% url 'donate' %}" class="btn-cta">Donate Now</a>
+    </div>
+</div>
+
+<!-- AOS SCRIPT -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        AOS.init({
+            duration: 800,
+            once: true,
+            offset: 100
+        });
+    });
+</script>
+
+{% endblock %}

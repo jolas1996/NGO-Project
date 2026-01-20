@@ -1,0 +1,24 @@
+{% extends "header_footer.html" %}
+
+{% block title %}Subscribe — HopeForAll{% endblock %}
+
+{% block content %}
+<div class="container" style="padding: 120px 20px; text-align: center;">
+    <h2 style="color: #2b7a78; margin-bottom: 15px;">Subscribe to Our Newsletter</h2>
+    <p style="color: #666; margin-bottom: 30px;">Stay updated with our latest news, impact stories, and upcoming events.</p>
+    
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert alert-{{ message.tags }}" style="margin-bottom: 20px;">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    <form action="{% url 'subscribe' %}" method="POST" style="max-width: 500px; margin: 0 auto; display: flex; gap: 10px;">
+        {% csrf_token %}
+        <input type="email" name="email" placeholder="Enter your email address" required style="flex: 1; padding: 12px 20px; border-radius: 50px; border: 1px solid #ccc; outline: none;">
+        <button type="submit" style="padding: 12px 30px; border-radius: 50px; background-color: #2b7a78; color: white; border: none; font-weight: 600; cursor: pointer;">Subscribe</button>
+    </form>
+</div>
+{% endblock %}

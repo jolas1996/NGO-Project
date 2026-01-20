@@ -1,0 +1,182 @@
+{% extends "header_footer.html" %}
+{% load static %}
+
+{% block title %}Volunteer — HopeForAll{% endblock %}
+
+{% block extra_head %}
+<style>
+    :root {
+        --primary: #2b7a78;
+        --secondary: #3aafa9;
+        --dark: #17252a;
+        --light: #def2f1;
+        --white: #ffffff;
+        --radius: 12px;
+        --shadow: 0 10px 30px rgba(0,0,0,0.08);
+    }
+
+    .volunteer-hero {
+        background: linear-gradient(135deg, rgba(43,122,120,0.95), rgba(58,175,169,0.85));
+        color: var(--white);
+        padding: 80px 0;
+        text-align: center;
+        margin-bottom: 60px;
+    }
+
+    .volunteer-hero h1 {
+        font-weight: 800;
+        margin-bottom: 15px;
+    }
+
+    .volunteer-container {
+        max-width: 900px;
+        margin: 0 auto 80px;
+        padding: 0 20px;
+    }
+
+    .volunteer-card {
+        background: var(--white);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        padding: 40px;
+    }
+
+    .form-section-title {
+        color: var(--dark);
+        margin-bottom: 30px;
+        text-align: center;
+        font-weight: 700;
+    }
+
+    .form-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+    }
+
+    .form-group {
+        margin-bottom: 20px;
+    }
+
+    .form-label {
+        display: block;
+        margin-bottom: 8px;
+        color: #555;
+        font-weight: 500;
+        font-size: 0.9rem;
+    }
+
+    .form-control {
+        width: 100%;
+        padding: 12px 15px;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        font-size: 1rem;
+        transition: border-color 0.3s;
+    }
+
+    .form-control:focus {
+        outline: none;
+        border-color: var(--primary);
+    }
+
+    .full-width {
+        grid-column: 1 / -1;
+    }
+
+    textarea.form-control {
+        resize: vertical;
+        min-height: 120px;
+    }
+
+    .btn-submit {
+        background-color: var(--primary);
+        color: var(--white);
+        border: none;
+        padding: 15px 40px;
+        border-radius: 8px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background 0.3s, transform 0.2s;
+        display: block;
+        width: 100%;
+        font-size: 1.1rem;
+    }
+
+    .btn-submit:hover {
+        background-color: #236664;
+        transform: translateY(-2px);
+    }
+
+    @media (max-width: 768px) {
+        .form-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="volunteer-hero">
+    <div class="container">
+        <h1>Join Our Team</h1>
+        <p>Your time and skills can make a world of difference. Sign up to volunteer today.</p>
+    </div>
+</div>
+
+<div class="volunteer-container">
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert alert-{{ message.tags }} alert-dismissible fade show mb-4" role="alert">
+                {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    <div class="volunteer-card">
+        <h2 class="form-section-title">Volunteer Application Form</h2>
+        <form method="POST" action="{% url 'volunteer' %}">
+            {% csrf_token %}
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="name" class="form-label">Full Name</label>
+                    <input type="text" id="name" name="name" class="form-control" placeholder="John Doe" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email" class="form-label">Email Address</label>
+                    <input type="email" id="email" name="email" class="form-control" placeholder="john@example.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone" class="form-label">Phone Number</label>
+                    <input type="tel" id="phone" name="phone" class="form-control" placeholder="+1 234 567 8900">
+                </div>
+
+                <div class="form-group">
+                    <label for="availability" class="form-label">Availability</label>
+                    <select id="availability" name="availability" class="form-control">
+                        <option value="Weekdays">Weekdays</option>
+                        <option value="Weekends">Weekends</option>
+                        <option value="Evenings">Evenings</option>
+                        <option value="Flexible">Flexible</option>
+                    </select>
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="skills" class="form-label">Skills / Interests</label>
+                    <input type="text" id="skills" name="skills" class="form-control" placeholder="e.g., Teaching, Medical, Event Planning, Driver" required>
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="message" class="form-label">Why do you want to volunteer? (Optional)</label>
+                    <textarea id="message" name="message" class="form-control" placeholder="Tell us a bit about yourself..."></textarea>
+                </div>
+            </div>
+
+            <button type="submit" class="btn-submit">Submit Application</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

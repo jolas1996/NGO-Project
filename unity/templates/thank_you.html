@@ -1,0 +1,108 @@
+{% extends "header_footer.html" %}
+{% load static %}
+
+{% block title %}Thank You — HopeForAll{% endblock %}
+
+{% block extra_head %}
+<style>
+    :root {
+        --primary: #2b7a78;
+        --secondary: #3aafa9;
+        --dark: #17252a;
+        --light: #def2f1;
+        --white: #ffffff;
+        --radius: 12px;
+        --shadow: 0 10px 30px rgba(0,0,0,0.08);
+    }
+
+    .thank-you-section {
+        padding: 100px 0;
+        text-align: center;
+        min-height: 60vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background-color: #f9fbfb;
+    }
+
+    .thank-you-card {
+        background: var(--white);
+        padding: 60px 40px;
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        max-width: 600px;
+        width: 100%;
+        animation: fadeInUp 0.8s ease-out;
+        border: 1px solid #eee;
+    }
+
+    .icon-circle {
+        width: 90px;
+        height: 90px;
+        background-color: rgba(43, 122, 120, 0.1);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 30px;
+    }
+
+    .icon-circle i {
+        font-size: 45px;
+        color: var(--primary);
+    }
+
+    h1 {
+        color: var(--dark);
+        font-weight: 800;
+        margin-bottom: 20px;
+        font-size: 2.5rem;
+    }
+
+    p {
+        color: #666;
+        font-size: 1.1rem;
+        margin-bottom: 40px;
+        line-height: 1.6;
+    }
+
+    .btn-home {
+        background-color: var(--primary);
+        color: var(--white);
+        padding: 15px 40px;
+        border-radius: 50px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: all 0.3s;
+        display: inline-block;
+        box-shadow: 0 4px 15px rgba(43, 122, 120, 0.3);
+    }
+
+    .btn-home:hover {
+        background-color: #236664;
+        transform: translateY(-3px);
+        color: var(--white);
+        box-shadow: 0 8px 20px rgba(43, 122, 120, 0.4);
+    }
+
+    @keyframes fadeInUp {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="thank-you-section">
+    <div class="container">
+        <div class="thank-you-card mx-auto">
+            <div class="icon-circle">
+                <i class="fas fa-check"></i>
+            </div>
+            <h1>Thank You!</h1>
+            <p>Your generous donation has been received successfully. Your support helps us continue our mission to bring hope and resources to those in need.</p>
+            <a href="{% url 'home' %}" class="btn-home">Return to Home</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
